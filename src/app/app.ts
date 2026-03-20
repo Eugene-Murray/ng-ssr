@@ -1,12 +1,10 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component } from '@angular/core';
+import { NavLayoutComponent } from './layout/nav-layout';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
-  templateUrl: './app.html',
-  styleUrl: './app.scss'
+  standalone: true,
+  imports: [NavLayoutComponent],
+  template: '<app-nav-layout></app-nav-layout>',
 })
-export class App {
-  protected readonly title = signal('ng-ssr');
-}
+export class App {}

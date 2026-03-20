@@ -1,0 +1,307 @@
+<div class="page-container">
+  <div class="page-header">
+    <h1 class="page-title"><i class="pi pi-th-large"></i> Panel Components</h1>
+    <p class="page-subtitle">Containers, accordions, tabs, fieldsets, splitters, and steppers.</p>
+  </div>
+
+  <!-- Panel -->
+  <section class="section">
+    <h2 class="section-title"><i class="pi pi-window-maximize"></i> Panel</h2>
+    <div class="demo-grid-2">
+      <p-panel header="Basic Panel">
+        A collapsible panel for grouping related content. Click the header to toggle.
+      </p-panel>
+      <p-panel header="Toggleable Panel" [toggleable]="true">
+        This panel can be collapsed and expanded by clicking the toggle button.
+      </p-panel>
+    </div>
+  </section>
+
+  <!-- Card -->
+  <section class="section">
+    <h2 class="section-title"><i class="pi pi-credit-card"></i> Card</h2>
+    <div class="demo-grid-3">
+      <p-card header="Simple Card">
+        Basic card with a header and content area.
+      </p-card>
+
+      <p-card header="Card with Subheader" subheader="Product Details">
+        Cards support both header and subheader properties for rich titling.
+      </p-card>
+
+      <p-card>
+        <ng-template #header>
+          <div style="background: linear-gradient(135deg, #6366f1, #8b5cf6); height: 100px; border-radius: 8px 8px 0 0; display: flex; align-items: center; justify-content: center;">
+            <i class="pi pi-image" style="font-size: 2.5rem; color: white;"></i>
+          </div>
+        </ng-template>
+        <ng-template #title>Custom Header Template</ng-template>
+        <ng-template #subtitle>With image header area</ng-template>
+        <p style="margin: 0;">Content goes here with custom templates for title and subtitle.</p>
+        <ng-template #footer>
+          <div style="display: flex; gap: 0.5rem;">
+            <p-button label="Action" size="small" />
+            <p-button label="Cancel" size="small" severity="secondary" [outlined]="true" />
+          </div>
+        </ng-template>
+      </p-card>
+    </div>
+  </section>
+
+  <!-- Accordion -->
+  <section class="section">
+    <h2 class="section-title"><i class="pi pi-list"></i> Accordion (new API)</h2>
+    <div class="demo-grid-2">
+      <p-accordion [value]="['0']" [multiple]="true">
+        <p-accordion-panel value="0">
+          <p-accordion-header>What is Angular?</p-accordion-header>
+          <p-accordion-content>
+            Angular is a platform and framework for building single-page client applications using HTML and TypeScript. Angular is written in TypeScript.
+          </p-accordion-content>
+        </p-accordion-panel>
+        <p-accordion-panel value="1">
+          <p-accordion-header>What is PrimeNG?</p-accordion-header>
+          <p-accordion-content>
+            PrimeNG is a collection of open source UI components for Angular. All widgets are open source and free to use under the MIT License.
+          </p-accordion-content>
+        </p-accordion-panel>
+        <p-accordion-panel value="2">
+          <p-accordion-header>What is SSR?</p-accordion-header>
+          <p-accordion-content>
+            Server-Side Rendering (SSR) is a technique for rendering a normally client-side only single page app (SPA) on the server and then sending a fully rendered page to the client.
+          </p-accordion-content>
+        </p-accordion-panel>
+      </p-accordion>
+
+      <div>
+        <small class="field-label">Multiple Open (controlled)</small>
+        <p-accordion [(value)]="accordionValue" [multiple]="true">
+          <p-accordion-panel value="a">
+            <p-accordion-header>
+              <i class="pi pi-github" style="margin-right: 0.5rem;"></i> GitHub
+            </p-accordion-header>
+            <p-accordion-content>Repository hosting with version control.</p-accordion-content>
+          </p-accordion-panel>
+          <p-accordion-panel value="b">
+            <p-accordion-header>
+              <i class="pi pi-slack" style="margin-right: 0.5rem;"></i> Slack
+            </p-accordion-header>
+            <p-accordion-content>Team communication and collaboration platform.</p-accordion-content>
+          </p-accordion-panel>
+          <p-accordion-panel value="c">
+            <p-accordion-header>
+              <i class="pi pi-figma" style="margin-right: 0.5rem;"></i> Figma
+            </p-accordion-header>
+            <p-accordion-content>Design and prototyping tool for interfaces.</p-accordion-content>
+          </p-accordion-panel>
+        </p-accordion>
+        <small>Open: {{ accordionValue().join(', ') || 'none' }}</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tabs -->
+  <section class="section">
+    <h2 class="section-title"><i class="pi pi-clone"></i> Tabs (new API)</h2>
+    <p-tabs [(value)]="activeTab">
+      <p-tablist>
+        <p-tab value="0"><i class="pi pi-home"></i> Overview</p-tab>
+        <p-tab value="1"><i class="pi pi-cog"></i> Settings</p-tab>
+        <p-tab value="2"><i class="pi pi-chart-bar"></i> Analytics</p-tab>
+        <p-tab value="3"><i class="pi pi-users"></i> Team</p-tab>
+        <p-tab value="4" [disabled]="true"><i class="pi pi-lock"></i> Premium</p-tab>
+      </p-tablist>
+      <p-tabpanels>
+        <p-tabpanel value="0">
+          <p><strong>Overview</strong> — This is the overview tab content. Here you would show a summary of the most important information.</p>
+        </p-tabpanel>
+        <p-tabpanel value="1">
+          <p><strong>Settings</strong> — Configuration options would be displayed here. Things like notifications, preferences, and account settings.</p>
+        </p-tabpanel>
+        <p-tabpanel value="2">
+          <p><strong>Analytics</strong> — Charts, metrics, and performance data would appear in this section.</p>
+        </p-tabpanel>
+        <p-tabpanel value="3">
+          <p><strong>Team</strong> — Member management and role assignment features.</p>
+        </p-tabpanel>
+        <p-tabpanel value="4">
+          <p><strong>Premium</strong> — This tab is disabled to show the locked state.</p>
+        </p-tabpanel>
+      </p-tabpanels>
+    </p-tabs>
+  </section>
+
+  <!-- Fieldset & Divider -->
+  <section class="section">
+    <h2 class="section-title"><i class="pi pi-object-group"></i> Fieldset & Divider</h2>
+    <div class="demo-grid-2">
+      <p-fieldset legend="User Information" [toggleable]="true">
+        <p style="margin: 0; line-height: 1.6;">
+          Fieldset is used to group a collection of inputs and their labels.
+          It supports a legend title and optional toggle functionality.
+        </p>
+      </p-fieldset>
+
+      <div class="demo-card">
+        <small class="field-label">Horizontal Divider with Label</small>
+        <div>Above content</div>
+        <p-divider align="center">
+          <span style="font-size: 0.8rem; font-weight: 600; color: var(--p-surface-400);">OR</span>
+        </p-divider>
+        <div>Below content</div>
+        <p-divider />
+        <div style="display: flex; gap: 1rem;">
+          <div style="flex: 1; text-align: center;">Column A</div>
+          <p-divider layout="vertical" />
+          <div style="flex: 1; text-align: center;">Column B</div>
+          <p-divider layout="vertical" />
+          <div style="flex: 1; text-align: center;">Column C</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Splitter -->
+  <section class="section">
+    <h2 class="section-title"><i class="pi pi-arrows-h"></i> Splitter</h2>
+    <div class="demo-grid-2">
+      <div class="demo-card">
+        <small class="field-label">Horizontal</small>
+        <p-splitter [panelSizes]="[40, 60]" [style]="{ height: '150px' }">
+          <ng-template pTemplate="panel">
+            <div class="split-pane">Left Panel (40%)</div>
+          </ng-template>
+          <ng-template pTemplate="panel">
+            <div class="split-pane">Right Panel (60%)</div>
+          </ng-template>
+        </p-splitter>
+      </div>
+
+      <div class="demo-card">
+        <small class="field-label">Vertical</small>
+        <p-splitter layout="vertical" [panelSizes]="[50, 50]" [style]="{ height: '150px' }">
+          <ng-template pTemplate="panel">
+            <div class="split-pane">Top Panel</div>
+          </ng-template>
+          <ng-template pTemplate="panel">
+            <div class="split-pane">Bottom Panel</div>
+          </ng-template>
+        </p-splitter>
+      </div>
+    </div>
+  </section>
+
+  <!-- Toolbar -->
+  <section class="section">
+    <h2 class="section-title"><i class="pi pi-bars"></i> Toolbar</h2>
+    <p-toolbar>
+      <ng-template #start>
+        <p-button icon="pi pi-plus" label="New" severity="success" styleClass="mr-2" />
+        <p-button icon="pi pi-pencil" label="Edit" severity="secondary" />
+      </ng-template>
+      <ng-template #center>
+        <p-button icon="pi pi-search" [text]="true" />
+        <p-button icon="pi pi-filter" [text]="true" />
+      </ng-template>
+      <ng-template #end>
+        <p-button icon="pi pi-upload" label="Export" [outlined]="true" />
+      </ng-template>
+    </p-toolbar>
+  </section>
+
+  <!-- ScrollPanel -->
+  <section class="section">
+    <h2 class="section-title"><i class="pi pi-arrows-v"></i> Scroll Panel</h2>
+    <p-scrollpanel [style]="{ width: '100%', height: '150px' }">
+      <p style="margin: 0; line-height: 1.8;">
+        ScrollPanel displays a scrollable container with custom scrollbars.
+        This panel has a fixed height of 150px with custom-styled scrollbars.
+        Add enough content to trigger scrolling — here is some extra text to demonstrate this feature.
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque habitant morbi tristique senectus
+        et netus et malesuada fames ac turpis egestas. Sed posuere consectetur est at lobortis.
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+      </p>
+    </p-scrollpanel>
+  </section>
+
+  <!-- Stepper -->
+  <section class="section">
+    <h2 class="section-title"><i class="pi pi-step-forward"></i> Stepper</h2>
+    <div class="demo-card">
+      <p-stepper [(value)]="activeStep">
+        <p-step-list>
+          <p-step [value]="1">Account Info</p-step>
+          <p-step [value]="2">Profile Details</p-step>
+          <p-step [value]="3">Confirmation</p-step>
+        </p-step-list>
+        <p-step-panels>
+          <p-step-panel [value]="1">
+            <div class="step-content">
+              <h4>Step 1: Account Information</h4>
+              <p>Enter your email and password to create your account.</p>
+              <p-button label="Next" icon="pi pi-arrow-right" iconPos="right" (onClick)="nextStep()" />
+            </div>
+          </p-step-panel>
+          <p-step-panel [value]="2">
+            <div class="step-content">
+              <h4>Step 2: Profile Details</h4>
+              <p>Fill in your personal information including name and location.</p>
+              <div style="display: flex; gap: 0.5rem;">
+                <p-button label="Back" icon="pi pi-arrow-left" severity="secondary" [outlined]="true" (onClick)="prevStep()" />
+                <p-button label="Next" icon="pi pi-arrow-right" iconPos="right" (onClick)="nextStep()" />
+              </div>
+            </div>
+          </p-step-panel>
+          <p-step-panel [value]="3">
+            <div class="step-content">
+              <h4>Step 3: Confirmation</h4>
+              <p>Review your information and confirm to complete setup.</p>
+              <div style="display: flex; gap: 0.5rem;">
+                <p-button label="Back" icon="pi pi-arrow-left" severity="secondary" [outlined]="true" (onClick)="prevStep()" />
+                <p-button label="Complete" icon="pi pi-check" severity="success" />
+              </div>
+            </div>
+          </p-step-panel>
+        </p-step-panels>
+      </p-stepper>
+    </div>
+  </section>
+</div>
+
+<style>
+.page-container { max-width: 1100px; margin: 0 auto; }
+.page-header { margin-bottom: 2rem; }
+.page-title { font-size: 1.75rem; font-weight: 700; color: var(--p-surface-900); margin: 0 0 0.5rem; display: flex; align-items: center; gap: 0.5rem; }
+.page-subtitle { color: var(--p-surface-500); margin: 0; }
+.section { margin-bottom: 2.5rem; }
+.section-title { font-size: 1rem; font-weight: 600; color: var(--p-surface-700); margin: 0 0 1rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--p-surface-200); display: flex; align-items: center; gap: 0.5rem; }
+
+.demo-grid-2 { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 1rem; }
+.demo-grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
+
+.demo-card {
+  background: white;
+  border-radius: 10px;
+  padding: 1.25rem;
+  border: 1px solid var(--p-surface-200);
+}
+
+.field-label { font-size: 0.8rem; font-weight: 600; color: var(--p-surface-500); text-transform: uppercase; letter-spacing: 0.05em; display: block; margin-bottom: 0.75rem; }
+small { font-size: 0.75rem; color: var(--p-surface-400); }
+
+.split-pane {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  color: var(--p-surface-500);
+  background: var(--p-surface-50);
+}
+
+.step-content {
+  padding: 1rem 0;
+  h4 { margin: 0 0 0.5rem; color: var(--p-surface-800); }
+  p { color: var(--p-surface-500); margin: 0 0 1rem; }
+}
+</style>

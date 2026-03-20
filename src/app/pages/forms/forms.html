@@ -1,0 +1,346 @@
+<div class="page-container">
+  <div class="page-header">
+    <h1 class="page-title"><i class="pi pi-pencil"></i> Form Components</h1>
+    <p class="page-subtitle">Input controls, selectors, toggles, and data-entry components.</p>
+  </div>
+
+  <!-- Text Inputs -->
+  <section class="section">
+    <h2 class="section-title"><i class="pi pi-text"></i> Text Inputs</h2>
+    <div class="demo-grid">
+      <div class="demo-card">
+        <label class="field-label">Basic InputText</label>
+        <input pInputText [(ngModel)]="textValue" placeholder="Enter text..." />
+        <small>Value: {{ textValue() || '—' }}</small>
+      </div>
+
+      <div class="demo-card">
+        <label class="field-label">FloatLabel</label>
+        <p-floatlabel>
+          <input pInputText id="float-input" [(ngModel)]="textValue" />
+          <label for="float-input">Username</label>
+        </p-floatlabel>
+      </div>
+
+      <div class="demo-card">
+        <label class="field-label">IconField with Search Icon</label>
+        <p-iconfield>
+          <p-inputicon class="pi pi-search" />
+          <input pInputText [(ngModel)]="searchValue" placeholder="Search..." />
+        </p-iconfield>
+      </div>
+
+      <div class="demo-card">
+        <label class="field-label">Textarea (auto-resize)</label>
+        <textarea
+          pTextarea
+          [(ngModel)]="textareaValue"
+          rows="3"
+          [autoResize]="true"
+          placeholder="Write something..."
+          style="width: 100%"
+        ></textarea>
+      </div>
+    </div>
+  </section>
+
+  <!-- Password & OTP -->
+  <section class="section">
+    <h2 class="section-title"><i class="pi pi-lock"></i> Password & OTP</h2>
+    <div class="demo-grid">
+      <div class="demo-card">
+        <label class="field-label">Password with Strength Meter</label>
+        <p-password [(ngModel)]="passwordValue" [toggleMask]="true" [feedback]="true" />
+      </div>
+
+      <div class="demo-card">
+        <label class="field-label">Password (no feedback)</label>
+        <p-password [(ngModel)]="passwordValue" [toggleMask]="true" [feedback]="false" />
+      </div>
+
+      <div class="demo-card">
+        <label class="field-label">Input OTP (6-digit)</label>
+        <p-inputotp [(ngModel)]="otpValue" [length]="6" />
+        <small>OTP: {{ otpValue() || '—' }}</small>
+      </div>
+
+      <div class="demo-card">
+        <label class="field-label">Input Mask (Phone)</label>
+        <p-inputmask [(ngModel)]="phoneValue" mask="(999) 999-9999" placeholder="(___) ___-____" />
+        <small>Masked: {{ phoneValue() || '—' }}</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- Numbers -->
+  <section class="section">
+    <h2 class="section-title"><i class="pi pi-calculator"></i> Input Number</h2>
+    <div class="demo-grid">
+      <div class="demo-card">
+        <label class="field-label">Basic Number</label>
+        <p-inputnumber [(ngModel)]="numberValue" placeholder="0" />
+      </div>
+
+      <div class="demo-card">
+        <label class="field-label">Currency (USD)</label>
+        <p-inputnumber [(ngModel)]="currencyValue" mode="currency" currency="USD" locale="en-US" />
+      </div>
+
+      <div class="demo-card">
+        <label class="field-label">With Buttons & Min/Max</label>
+        <p-inputnumber [(ngModel)]="numberValue" [showButtons]="true" [min]="0" [max]="100" />
+      </div>
+
+      <div class="demo-card">
+        <label class="field-label">Knob</label>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 0.5rem;">
+          <p-knob [(ngModel)]="knobValue" [min]="0" [max]="100" />
+          <small>{{ knobValue() }}%</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Selectors -->
+  <section class="section">
+    <h2 class="section-title"><i class="pi pi-list"></i> Select & Dropdowns</h2>
+    <div class="demo-grid">
+      <div class="demo-card">
+        <label class="field-label">Select (Dropdown)</label>
+        <p-select
+          [(ngModel)]="selectValue"
+          [options]="cities"
+          optionLabel="name"
+          placeholder="Select a city"
+          [style]="{ width: '100%' }"
+        />
+      </div>
+
+      <div class="demo-card">
+        <label class="field-label">MultiSelect</label>
+        <p-multiselect
+          [(ngModel)]="multiSelectValue"
+          [options]="cities"
+          optionLabel="name"
+          placeholder="Select cities"
+          display="chip"
+          [style]="{ width: '100%' }"
+        />
+      </div>
+
+      <div class="demo-card">
+        <label class="field-label">AutoComplete</label>
+        <p-autocomplete
+          [(ngModel)]="autoCompleteValue"
+          [suggestions]="autoCompleteSuggestions()"
+          (completeMethod)="searchFrameworks($event)"
+          placeholder="Type a framework..."
+        />
+      </div>
+
+      <div class="demo-card">
+        <label class="field-label">CascadeSelect (Continent → Country → City)</label>
+        <p-cascadeselect
+          [(ngModel)]="cascadeValue"
+          [options]="$any(countries)"
+          optionLabel="cname"
+          optionGroupLabel="name"
+          [optionGroupChildren]="['states', 'cities']"
+          placeholder="Select a city"
+          [style]="{ width: '100%' }"
+        />
+      </div>
+
+      <div class="demo-card">
+        <label class="field-label">Listbox</label>
+        <p-listbox
+          [(ngModel)]="listboxValue"
+          [options]="cities"
+          optionLabel="name"
+          [filter]="true"
+          [style]="{ width: '100%' }"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- DatePicker -->
+  <section class="section">
+    <h2 class="section-title"><i class="pi pi-calendar"></i> Date Picker</h2>
+    <div class="demo-grid">
+      <div class="demo-card">
+        <label class="field-label">Single Date</label>
+        <p-datepicker [(ngModel)]="datePickerValue" [showIcon]="true" placeholder="Select date" />
+        <small>{{ datePickerValue() ? datePickerValue()!.toLocaleDateString() : '—' }}</small>
+      </div>
+
+      <div class="demo-card">
+        <label class="field-label">Date Range</label>
+        <p-datepicker
+          [(ngModel)]="dateRangeValue"
+          selectionMode="range"
+          [showIcon]="true"
+          placeholder="Select range"
+        />
+      </div>
+
+      <div class="demo-card">
+        <label class="field-label">Inline Calendar</label>
+        <p-datepicker [(ngModel)]="datePickerValue" [inline]="true" ngSkipHydration />
+      </div>
+
+      <div class="demo-card">
+        <label class="field-label">DateTime with Time</label>
+        <p-datepicker
+          [(ngModel)]="datePickerValue"
+          [showTime]="true"
+          [showIcon]="true"
+          placeholder="Select date & time"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Checkboxes, Radio, Toggle -->
+  <section class="section">
+    <h2 class="section-title"><i class="pi pi-check-square"></i> Checkboxes & Radio Buttons</h2>
+    <div class="demo-grid">
+      <div class="demo-card">
+        <label class="field-label">Single Checkbox</label>
+        <div class="flex-row">
+          <p-checkbox [(ngModel)]="checkboxValue" [binary]="true" inputId="check1" />
+          <label for="check1">Accept terms and conditions</label>
+        </div>
+        <small>Checked: {{ checkboxValue() }}</small>
+      </div>
+
+      <div class="demo-card">
+        <label class="field-label">Checkbox Group</label>
+        @for (fruit of fruits; track fruit.value) {
+          <div class="flex-row">
+            <p-checkbox [(ngModel)]="checkboxFruits" [value]="fruit.value" [inputId]="fruit.value" />
+            <label [for]="fruit.value">{{ fruit.label }}</label>
+          </div>
+        }
+        <small>Selected: {{ checkboxFruits().join(', ') || '—' }}</small>
+      </div>
+
+      <div class="demo-card">
+        <label class="field-label">Radio Buttons</label>
+        @for (city of cities.slice(0, 4); track city.code) {
+          <div class="flex-row">
+            <p-radiobutton [(ngModel)]="radioValue" [value]="city.name" [inputId]="city.code" />
+            <label [for]="city.code">{{ city.name }}</label>
+          </div>
+        }
+        <small>Selected: {{ radioValue() || '—' }}</small>
+      </div>
+
+      <div class="demo-card">
+        <label class="field-label">Toggle Switch</label>
+        <div class="flex-col" style="gap: 1rem;">
+          <div class="flex-row">
+            <p-toggleswitch [(ngModel)]="toggleValue" />
+            <span>Notifications: {{ toggleValue() ? 'On' : 'Off' }}</span>
+          </div>
+          <div class="flex-row">
+            <p-toggleswitch [ngModel]="true" />
+            <span>Dark Mode (on)</span>
+          </div>
+          <div class="flex-row">
+            <p-toggleswitch [ngModel]="false" [disabled]="true" />
+            <span style="opacity: 0.5">Disabled</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sliders, Rating, Color -->
+  <section class="section">
+    <h2 class="section-title"><i class="pi pi-sliders-h"></i> Sliders, Rating & Color</h2>
+    <div class="demo-grid">
+      <div class="demo-card">
+        <label class="field-label">Slider ({{ sliderValue() }})</label>
+        <p-slider [(ngModel)]="sliderValue" [min]="0" [max]="100" style="width: 100%;" />
+      </div>
+
+      <div class="demo-card">
+        <label class="field-label">Range Slider ({{ rangeSliderValue()[0] }} – {{ rangeSliderValue()[1] }})</label>
+        <p-slider [(ngModel)]="rangeSliderValue" [range]="true" [min]="0" [max]="100" style="width: 100%;" />
+      </div>
+
+      <div class="demo-card">
+        <label class="field-label">Rating</label>
+        <p-rating [(ngModel)]="ratingValue" />
+        <small>Stars: {{ ratingValue() ?? 0 }} / 5</small>
+      </div>
+
+      <div class="demo-card">
+        <label class="field-label">Color Picker</label>
+        <div class="flex-row" style="align-items: center;">
+          <p-colorpicker [(ngModel)]="colorValue" />
+          <div
+            style="width: 2rem; height: 2rem; border-radius: 6px; border: 1px solid #ddd;"
+            [style.background]="'#' + colorValue()"
+          ></div>
+          <code>#{{ colorValue() }}</code>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SelectButton -->
+  <section class="section">
+    <h2 class="section-title"><i class="pi pi-th-large"></i> Select Button</h2>
+    <div class="demo-grid">
+      <div class="demo-card">
+        <label class="field-label">Single Selection (Size)</label>
+        <p-selectbutton [(ngModel)]="sizeButtonValue" [options]="sizeOptions" optionLabel="label" optionValue="value" />
+        <small>Selected: {{ sizeButtonValue() }}</small>
+      </div>
+
+      <div class="demo-card">
+        <label class="field-label">Multiple Selection (Payment Methods)</label>
+        <p-selectbutton
+          [(ngModel)]="paymentButtonValue"
+          [options]="paymentOptions"
+          optionLabel="label"
+          optionValue="value"
+          [multiple]="true"
+        />
+        <small>Selected: {{ paymentButtonValue().join(', ') || '—' }}</small>
+      </div>
+    </div>
+  </section>
+</div>
+
+<style>
+.page-container { max-width: 1100px; margin: 0 auto; }
+
+.page-header { margin-bottom: 2rem; }
+.page-title { font-size: 1.75rem; font-weight: 700; color: var(--p-surface-900); margin: 0 0 0.5rem; display: flex; align-items: center; gap: 0.5rem; }
+.page-subtitle { color: var(--p-surface-500); margin: 0; }
+
+.section { margin-bottom: 2.5rem; }
+.section-title { font-size: 1rem; font-weight: 600; color: var(--p-surface-700); margin: 0 0 1rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--p-surface-200); display: flex; align-items: center; gap: 0.5rem; }
+
+.demo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
+
+.demo-card {
+  background: white;
+  border-radius: 10px;
+  padding: 1.25rem;
+  border: 1px solid var(--p-surface-200);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.field-label { font-size: 0.8rem; font-weight: 600; color: var(--p-surface-500); text-transform: uppercase; letter-spacing: 0.05em; }
+
+small { font-size: 0.75rem; color: var(--p-surface-400); }
+
+.flex-row { display: flex; align-items: center; gap: 0.5rem; }
+.flex-col { display: flex; flex-direction: column; }
+</style>

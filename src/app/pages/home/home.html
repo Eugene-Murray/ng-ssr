@@ -1,0 +1,143 @@
+<div class="page-container">
+  <div class="page-header">
+    <div class="hero-badge">
+      <i class="pi pi-prime"></i>
+      <span>Angular 21 + SSR</span>
+    </div>
+    <h1 class="page-title">PrimeNG v21 Component Showcase</h1>
+    <p class="page-subtitle">
+      A comprehensive demonstration of PrimeNG components featuring the Aura theme, signals, and Angular SSR.
+    </p>
+  </div>
+
+  <div class="categories-grid">
+    @for (cat of categories; track cat.route) {
+      <div class="category-card" [routerLink]="cat.route">
+        <div class="card-icon-wrap" [attr.data-category]="cat.title">
+          <i [class]="cat.icon"></i>
+        </div>
+        <div class="card-body">
+          <div class="card-title-row">
+            <h3>{{ cat.title }}</h3>
+            <p-tag [value]="cat.count" [severity]="cat.severity" [rounded]="true" />
+          </div>
+          <p class="card-description">{{ cat.description }}</p>
+          <p-button
+            label="Explore"
+            [routerLink]="cat.route"
+            icon="pi pi-arrow-right"
+            iconPos="right"
+            [text]="true"
+            size="small"
+          />
+        </div>
+      </div>
+    }
+  </div>
+</div>
+
+<style>
+.page-container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.page-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(99, 102, 241, 0.1);
+  color: #6366f1;
+  border: 1px solid rgba(99, 102, 241, 0.2);
+  border-radius: 999px;
+  padding: 0.375rem 1rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-bottom: 1.25rem;
+}
+
+.page-title {
+  font-size: 2.25rem;
+  font-weight: 800;
+  color: var(--p-surface-900);
+  margin: 0 0 0.75rem;
+}
+
+.page-subtitle {
+  font-size: 1.05rem;
+  color: var(--p-surface-500);
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.25rem;
+}
+
+.category-card {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  border: 1px solid var(--p-surface-200);
+  cursor: pointer;
+  display: flex;
+  gap: 1rem;
+  transition: box-shadow 0.2s, border-color 0.2s, transform 0.2s;
+
+  &:hover {
+    border-color: var(--p-primary-color, #6366f1);
+    box-shadow: 0 8px 24px rgba(99, 102, 241, 0.12);
+    transform: translateY(-2px);
+  }
+}
+
+.card-icon-wrap {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 10px;
+  background: rgba(99, 102, 241, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  i {
+    font-size: 1.35rem;
+    color: #6366f1;
+  }
+}
+
+.card-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.card-title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+
+  h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--p-surface-900);
+    margin: 0;
+  }
+}
+
+.card-description {
+  font-size: 0.8rem;
+  color: var(--p-surface-500);
+  line-height: 1.5;
+  margin: 0 0 0.75rem;
+}
+</style>

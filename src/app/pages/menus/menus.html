@@ -1,0 +1,124 @@
+<div class="page-container">
+  <div class="page-header">
+    <h1 class="page-title"><i class="pi pi-bars"></i> Menu Components</h1>
+    <p class="page-subtitle">Menu, Menubar, Breadcrumb, TieredMenu, PanelMenu, ContextMenu, and Steps.</p>
+  </div>
+
+  <!-- Menubar -->
+  <section class="section">
+    <h2 class="section-title"><i class="pi pi-compass"></i> Menubar (Navigation Bar)</h2>
+    <p-menubar [model]="menubarItems">
+      <ng-template #start>
+        <span style="font-weight: 700; color: var(--p-primary-color); margin-right: 1rem; font-size: 1.05rem;">
+          <i class="pi pi-prime"></i> AppName
+        </span>
+      </ng-template>
+      <ng-template #end>
+        <p-button icon="pi pi-bell" [rounded]="true" [text]="true" severity="secondary" />
+        <p-button icon="pi pi-user" [rounded]="true" [text]="true" severity="secondary" />
+      </ng-template>
+    </p-menubar>
+  </section>
+
+  <!-- Breadcrumb -->
+  <section class="section">
+    <h2 class="section-title"><i class="pi pi-angle-right"></i> Breadcrumb</h2>
+    <div class="demo-card">
+      <p-breadcrumb [model]="breadcrumbItems" />
+    </div>
+  </section>
+
+  <!-- Steps -->
+  <section class="section">
+    <h2 class="section-title"><i class="pi pi-list-check"></i> Steps (Wizard)</h2>
+    <div class="demo-card">
+      <p-steps [model]="stepsItems" [(activeIndex)]="activeStep" [readonly]="false" />
+      <div style="margin-top: 1rem; display: flex; gap: 0.5rem;">
+        <p-button label="Previous" icon="pi pi-arrow-left" [outlined]="true" [disabled]="activeStep() === 0" (onClick)="activeStep.update(s => s - 1)" />
+        <p-button label="Next" icon="pi pi-arrow-right" iconPos="right" [disabled]="activeStep() === stepsItems.length - 1" (onClick)="activeStep.update(s => s + 1)" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu (static) + Popup Menu -->
+  <section class="section">
+    <h2 class="section-title"><i class="pi pi-list"></i> Menu</h2>
+    <div class="demo-grid-2">
+      <div class="demo-card">
+        <small class="field-label">Static Menu</small>
+        <p-menu [model]="staticMenuItems" />
+      </div>
+
+      <div class="demo-card">
+        <small class="field-label">Popup Menu</small>
+        <p-button label="Open Menu" icon="pi pi-ellipsis-v" [outlined]="true" (onClick)="popupMenu.toggle($event)" />
+        <p-menu #popupMenu [model]="popupMenuItems" [popup]="true" />
+      </div>
+    </div>
+  </section>
+
+  <!-- TieredMenu -->
+  <section class="section">
+    <h2 class="section-title"><i class="pi pi-sitemap"></i> TieredMenu</h2>
+    <div class="demo-grid-2">
+      <div class="demo-card">
+        <small class="field-label">Static TieredMenu</small>
+        <p-tieredmenu [model]="tieredMenuItems" />
+      </div>
+
+      <div class="demo-card">
+        <small class="field-label">Popup TieredMenu</small>
+        <p-button label="Open Tiered Menu" icon="pi pi-bars" [outlined]="true" (onClick)="tieredMenuRef.toggle($event)" />
+        <p-tieredmenu #tieredMenuRef [model]="tieredMenuItems" [popup]="true" />
+      </div>
+    </div>
+  </section>
+
+  <!-- PanelMenu -->
+  <section class="section">
+    <h2 class="section-title"><i class="pi pi-list"></i> PanelMenu</h2>
+    <div style="max-width: 320px;">
+      <p-panelmenu [model]="panelMenuItems" styleClass="w-full" />
+    </div>
+  </section>
+
+  <!-- ContextMenu -->
+  <section class="section">
+    <h2 class="section-title"><i class="pi pi-ellipsis-v"></i> Context Menu</h2>
+    <div class="demo-card">
+      <p-contextmenu [model]="contextMenuItems" appendTo="body" />
+      <div class="context-target" (contextmenu)="$event.preventDefault()">
+        <i class="pi pi-info-circle" style="margin-right: 0.5rem; color: var(--p-surface-400);"></i>
+        Right-click anywhere in this area to open the context menu
+      </div>
+    </div>
+  </section>
+</div>
+
+<style>
+.page-container { max-width: 1100px; margin: 0 auto; }
+.page-header { margin-bottom: 2rem; }
+.page-title { font-size: 1.75rem; font-weight: 700; color: var(--p-surface-900); margin: 0 0 0.5rem; display: flex; align-items: center; gap: 0.5rem; }
+.page-subtitle { color: var(--p-surface-500); margin: 0; }
+.section { margin-bottom: 2.5rem; }
+.section-title { font-size: 1rem; font-weight: 600; color: var(--p-surface-700); margin: 0 0 1rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--p-surface-200); display: flex; align-items: center; gap: 0.5rem; }
+.demo-card { background: white; border-radius: 10px; padding: 1.25rem; border: 1px solid var(--p-surface-200); }
+.demo-grid-2 { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; }
+.field-label { font-size: 0.8rem; font-weight: 600; color: var(--p-surface-500); text-transform: uppercase; letter-spacing: 0.05em; display: block; margin-bottom: 0.75rem; }
+small { font-size: 0.75rem; color: var(--p-surface-400); }
+
+.context-target {
+  border: 2px dashed var(--p-surface-300);
+  border-radius: 8px;
+  padding: 2rem;
+  text-align: center;
+  color: var(--p-surface-500);
+  font-size: 0.9rem;
+  user-select: none;
+  cursor: context-menu;
+
+  &:hover {
+    background: var(--p-surface-50);
+  }
+}
+</style>

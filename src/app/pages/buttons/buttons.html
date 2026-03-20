@@ -1,0 +1,195 @@
+<div class="page-container">
+  <div class="page-header">
+    <h1 class="page-title"><i class="pi pi-bolt"></i> Button Components</h1>
+    <p class="page-subtitle">All button variants, groups, and action components.</p>
+  </div>
+
+  <!-- Basic Variants -->
+  <section class="section">
+    <h2 class="section-title"><i class="pi pi-circle"></i> Button Variants</h2>
+    <div class="demo-card">
+      <div class="demo-row" style="flex-wrap: wrap; gap: 0.75rem;">
+        <p-button label="Default" />
+        <p-button label="Outlined" [outlined]="true" />
+        <p-button label="Text" [text]="true" />
+        <p-button label="Link" [link]="true" />
+        <p-button label="Raised" [raised]="true" />
+        <p-button label="Rounded" [rounded]="true" />
+        <p-button label="Rounded Outlined" [outlined]="true" [rounded]="true" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Severities -->
+  <section class="section">
+    <h2 class="section-title"><i class="pi pi-palette"></i> Severities</h2>
+    <div class="demo-card">
+      <div class="demo-row" style="flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.75rem;">
+        <p-button label="Primary" />
+        <p-button label="Secondary" severity="secondary" />
+        <p-button label="Success" severity="success" />
+        <p-button label="Info" severity="info" />
+        <p-button label="Warn" severity="warn" />
+        <p-button label="Help" severity="help" />
+        <p-button label="Danger" severity="danger" />
+        <p-button label="Contrast" severity="contrast" />
+      </div>
+      <div class="demo-row" style="flex-wrap: wrap; gap: 0.75rem;">
+        <p-button label="Primary" [outlined]="true" />
+        <p-button label="Secondary" severity="secondary" [outlined]="true" />
+        <p-button label="Success" severity="success" [outlined]="true" />
+        <p-button label="Info" severity="info" [outlined]="true" />
+        <p-button label="Warn" severity="warn" [outlined]="true" />
+        <p-button label="Danger" severity="danger" [outlined]="true" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Sizes -->
+  <section class="section">
+    <h2 class="section-title"><i class="pi pi-arrows-v"></i> Sizes</h2>
+    <div class="demo-card">
+      <div class="demo-row" style="align-items: center; gap: 1rem; flex-wrap: wrap;">
+        <p-button label="Small" size="small" icon="pi pi-check" />
+        <p-button label="Normal" icon="pi pi-check" />
+        <p-button label="Large" size="large" icon="pi pi-check" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Icons -->
+  <section class="section">
+    <h2 class="section-title"><i class="pi pi-star"></i> Icons</h2>
+    <div class="demo-card">
+      <div class="demo-row" style="flex-wrap: wrap; gap: 0.75rem;">
+        <p-button label="Left Icon" icon="pi pi-plus" />
+        <p-button label="Right Icon" icon="pi pi-arrow-right" iconPos="right" />
+        <p-button icon="pi pi-heart" [rounded]="true" [outlined]="true" />
+        <p-button icon="pi pi-star" [rounded]="true" />
+        <p-button icon="pi pi-trash" severity="danger" [rounded]="true" [outlined]="true" />
+        <p-button icon="pi pi-check" severity="success" [rounded]="true" />
+        <p-button label="Loading" [loading]="loading()" (onClick)="simulateLoad()" icon="pi pi-send" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ButtonGroup -->
+  <section class="section">
+    <h2 class="section-title"><i class="pi pi-list"></i> Button Group</h2>
+    <div class="demo-card">
+      <div class="demo-row" style="flex-wrap: wrap; gap: 1.5rem; align-items: center;">
+        <p-buttongroup>
+          <p-button label="Save" icon="pi pi-save" />
+          <p-button label="Edit" icon="pi pi-pencil" severity="secondary" />
+          <p-button label="Delete" icon="pi pi-trash" severity="danger" />
+        </p-buttongroup>
+
+        <p-buttongroup>
+          <p-button icon="pi pi-chevron-left" [outlined]="true" />
+          <p-button label="Page 1" [outlined]="true" />
+          <p-button label="Page 2" [outlined]="true" />
+          <p-button label="Page 3" [outlined]="true" />
+          <p-button icon="pi pi-chevron-right" [outlined]="true" />
+        </p-buttongroup>
+      </div>
+    </div>
+  </section>
+
+  <!-- SplitButton -->
+  <section class="section">
+    <h2 class="section-title"><i class="pi pi-chevron-down"></i> Split Button</h2>
+    <div class="demo-card">
+      <div class="demo-row" style="flex-wrap: wrap; gap: 1rem;">
+        <p-splitbutton label="Save" icon="pi pi-save" [model]="splitActions" />
+        <p-splitbutton label="Save" icon="pi pi-save" [model]="splitActions" [outlined]="true" />
+        <p-splitbutton label="Save" icon="pi pi-save" [model]="splitActions" severity="success" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ToggleButton -->
+  <section class="section">
+    <h2 class="section-title"><i class="pi pi-power-off"></i> Toggle Button</h2>
+    <div class="demo-card">
+      <div class="demo-row" style="flex-wrap: wrap; gap: 1rem; align-items: center;">
+        <p-togglebutton
+          [(ngModel)]="toggleChecked"
+          onLabel="Subscribed"
+          offLabel="Subscribe"
+          onIcon="pi pi-check"
+          offIcon="pi pi-bell"
+        />
+        <p-togglebutton
+          [(ngModel)]="toggleChecked"
+          onLabel="Liked"
+          offLabel="Like"
+          onIcon="pi pi-heart-fill"
+          offIcon="pi pi-heart"
+          severity="danger"
+        />
+        <span style="font-size: 0.85rem; color: var(--p-surface-400);">State: {{ toggleChecked() ? 'ON' : 'OFF' }}</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SelectButton -->
+  <section class="section">
+    <h2 class="section-title"><i class="pi pi-th-large"></i> Select Button</h2>
+    <div class="demo-card">
+      <div class="demo-row" style="flex-direction: column; align-items: flex-start; gap: 1rem;">
+        <p-selectbutton [(ngModel)]="viewMode" [options]="viewOptions" optionLabel="label" optionValue="value" />
+        <small>View mode: <strong>{{ viewMode() }}</strong></small>
+      </div>
+    </div>
+  </section>
+
+  <!-- SpeedDial -->
+  <section class="section">
+    <h2 class="section-title"><i class="pi pi-plus-circle"></i> Speed Dial</h2>
+    <div class="demo-card">
+      <div style="display: flex; gap: 4rem; flex-wrap: wrap; align-items: flex-end;">
+        <div style="height: 180px; position: relative;">
+          <small style="display: block; margin-bottom: 0.5rem;">Up (default)</small>
+          <p-speeddial [model]="speedDialItems" direction="up" [style]="{position: 'absolute', bottom: 0, left: 0}" />
+        </div>
+        <div style="height: 180px; position: relative;">
+          <small style="display: block; margin-bottom: 0.5rem;">Right</small>
+          <p-speeddial [model]="speedDialItems" direction="right" [style]="{position: 'absolute', bottom: 0, left: 0}" />
+        </div>
+        <div style="height: 180px; position: relative; width: 200px;">
+          <small style="display: block; margin-bottom: 0.5rem;">Semi Circle</small>
+          <p-speeddial [model]="speedDialItems" direction="up" type="semi-circle" [style]="{position: 'absolute', bottom: 0, left: 0}" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Inplace -->
+  <section class="section">
+    <h2 class="section-title"><i class="pi pi-pencil"></i> Inplace Edit</h2>
+    <div class="demo-card">
+      <label class="field-label">Click to edit in-place</label>
+      <p-inplace>
+        <ng-template #display>
+          <span style="color: var(--p-primary-color);">Click to edit this text</span>
+        </ng-template>
+        <ng-template #content>
+          <input pInputText type="text" value="Editable content here" style="width: 300px;" />
+        </ng-template>
+      </p-inplace>
+    </div>
+  </section>
+</div>
+
+<style>
+.page-container { max-width: 1100px; margin: 0 auto; }
+.page-header { margin-bottom: 2rem; }
+.page-title { font-size: 1.75rem; font-weight: 700; color: var(--p-surface-900); margin: 0 0 0.5rem; display: flex; align-items: center; gap: 0.5rem; }
+.page-subtitle { color: var(--p-surface-500); margin: 0; }
+.section { margin-bottom: 2.5rem; }
+.section-title { font-size: 1rem; font-weight: 600; color: var(--p-surface-700); margin: 0 0 1rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--p-surface-200); display: flex; align-items: center; gap: 0.5rem; }
+.demo-card { background: white; border-radius: 10px; padding: 1.5rem; border: 1px solid var(--p-surface-200); }
+.demo-row { display: flex; align-items: center; }
+.field-label { font-size: 0.8rem; font-weight: 600; color: var(--p-surface-500); text-transform: uppercase; letter-spacing: 0.05em; display: block; margin-bottom: 0.75rem; }
+small { font-size: 0.8rem; color: var(--p-surface-400); }
+</style>
